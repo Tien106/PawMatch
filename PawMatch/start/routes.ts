@@ -27,3 +27,8 @@ router.post('/', async () => {
 
 //Ende Registrierungsroute
 
+//Userprofile
+router.get('/userprofile', async ({ view }) => {
+  return view.render('pages/userprofile')
+})
+//Ende Userprofile
