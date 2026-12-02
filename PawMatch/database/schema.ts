@@ -7,19 +7,328 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class AnimalPhotoSchema extends BaseModel {
+  static $columns = ['animalId', 'createdAt', 'displayOrder', 'id', 'updatedAt', 'url'] as const
+  $columns = AnimalPhotoSchema.$columns
+  @column()
+  declare animalId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare displayOrder: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare url: string
+}
+
+export class AnimalQaSchema extends BaseModel {
+  static $columns = ['animalId', 'answerDate', 'answerText', 'createdAt', 'id', 'questionDate', 'questionText', 'shelterId', 'updatedAt', 'userId'] as const
+  $columns = AnimalQaSchema.$columns
+  @column()
+  declare animalId: number
+  @column.dateTime()
+  declare answerDate: DateTime | null
+  @column()
+  declare answerText: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime()
+  declare questionDate: DateTime
+  @column()
+  declare questionText: string
+  @column()
+  declare shelterId: number | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
+export class AnimalTraitSchema extends BaseModel {
+  static $columns = ['animalId', 'traitId'] as const
+  $columns = AnimalTraitSchema.$columns
+  @column({ isPrimary: true })
+  declare animalId: number
+  @column()
+  declare traitId: number
+}
+
+export class AnimalSchema extends BaseModel {
+  static $columns = ['age', 'availabilityStatus', 'breed', 'catFriendly', 'childFriendly', 'createdAt', 'description', 'dogFriendly', 'id', 'name', 'publicationStatus', 'sex', 'shelterId', 'size', 'species', 'updatedAt'] as const
+  $columns = AnimalSchema.$columns
+  @column()
+  declare age: number | null
+  @column()
+  declare availabilityStatus: string
+  @column()
+  declare breed: string | null
+  @column()
+  declare catFriendly: boolean | null
+  @column()
+  declare childFriendly: boolean | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare description: string | null
+  @column()
+  declare dogFriendly: boolean | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column()
+  declare publicationStatus: string
+  @column()
+  declare sex: string | null
+  @column()
+  declare shelterId: number
+  @column()
+  declare size: string | null
+  @column()
+  declare species: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class AppointmentSchema extends BaseModel {
+  static $columns = ['createdAt', 'date', 'id', 'meetingLocation', 'requestId', 'status', 'time', 'updatedAt'] as const
+  $columns = AppointmentSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column.date()
+  declare date: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare meetingLocation: string
+  @column()
+  declare requestId: number
+  @column()
+  declare status: string
+  @column()
+  declare time: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class ChatSchema extends BaseModel {
+  static $columns = ['createdAt', 'creationDate', 'id', 'requestId', 'updatedAt'] as const
+  $columns = ChatSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column.dateTime()
+  declare creationDate: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare requestId: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class CommentSchema extends BaseModel {
+  static $columns = ['content', 'createdAt', 'creationDate', 'id', 'postId', 'updatedAt', 'userId'] as const
+  $columns = CommentSchema.$columns
+  @column()
+  declare content: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column.dateTime()
+  declare creationDate: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare postId: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
+export class FavoriteSchema extends BaseModel {
+  static $columns = ['animalId', 'userId'] as const
+  $columns = FavoriteSchema.$columns
+  @column()
+  declare animalId: number
+  @column({ isPrimary: true })
+  declare userId: number
+}
+
+export class MessageSchema extends BaseModel {
+  static $columns = ['chatId', 'content', 'createdAt', 'id', 'readingStatus', 'sentAt', 'shelterId', 'updatedAt', 'userId'] as const
+  $columns = MessageSchema.$columns
+  @column()
+  declare chatId: number
+  @column()
+  declare content: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare readingStatus: boolean
+  @column.dateTime()
+  declare sentAt: DateTime
+  @column()
+  declare shelterId: number | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number | null
+}
+
+export class PostLikeSchema extends BaseModel {
+  static $columns = ['postId', 'userId'] as const
+  $columns = PostLikeSchema.$columns
+  @column()
+  declare postId: number
+  @column({ isPrimary: true })
+  declare userId: number
+}
+
+export class PostSchema extends BaseModel {
+  static $columns = ['animalId', 'content', 'createdAt', 'creationDate', 'id', 'imageUrl', 'postType', 'shelterId', 'updatedAt', 'userId'] as const
+  $columns = PostSchema.$columns
+  @column()
+  declare animalId: number | null
+  @column()
+  declare content: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column.dateTime()
+  declare creationDate: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare imageUrl: string | null
+  @column()
+  declare postType: string
+  @column()
+  declare shelterId: number | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number | null
+}
+
+export class RequestSchema extends BaseModel {
+  static $columns = ['animalId', 'createdAt', 'id', 'message', 'processingDate', 'requestDate', 'status', 'updatedAt', 'userId'] as const
+  $columns = RequestSchema.$columns
+  @column()
+  declare animalId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare message: string | null
+  @column.dateTime()
+  declare processingDate: DateTime | null
+  @column.dateTime()
+  declare requestDate: DateTime
+  @column()
+  declare status: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
+export class ShelterSchema extends BaseModel {
+  static $columns = ['address', 'createdAt', 'description', 'email', 'foundingYear', 'id', 'name', 'password', 'phoneNumber', 'updatedAt', 'websiteUrl'] as const
+  $columns = ShelterSchema.$columns
+  @column()
+  declare address: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare description: string | null
+  @column()
+  declare email: string
+  @column()
+  declare foundingYear: number | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column({ serializeAs: null })
+  declare password: string
+  @column()
+  declare phoneNumber: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare websiteUrl: string | null
+}
+
+export class TraitSchema extends BaseModel {
+  static $columns = ['createdAt', 'description', 'id', 'updatedAt'] as const
+  $columns = TraitSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare description: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
+  static $columns = ['createdAt', 'email', 'fullName', 'householdInformation', 'id', 'livingSituation', 'location', 'password', 'petExperience', 'preferences', 'profilePicture', 'updatedAt'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
   declare email: string
   @column()
-  declare fullName: string | null
+  declare fullName: string
+  @column()
+  declare householdInformation: string | null
   @column({ isPrimary: true })
   declare id: number
+  @column()
+  declare livingSituation: string | null
+  @column()
+  declare location: string | null
   @column({ serializeAs: null })
   declare password: string
+  @column()
+  declare petExperience: string | null
+  @column()
+  declare preferences: string | null
+  @column()
+  declare profilePicture: string | null
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+}
+
+export class VerificationSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'proofUrl', 'reviewDate', 'shelterId', 'status', 'submissionDate', 'type', 'updatedAt', 'userId'] as const
+  $columns = VerificationSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare proofUrl: string | null
+  @column.dateTime()
+  declare reviewDate: DateTime | null
+  @column()
+  declare shelterId: number | null
+  @column()
+  declare status: string
+  @column.dateTime()
+  declare submissionDate: DateTime | null
+  @column()
+  declare type: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number | null
 }
