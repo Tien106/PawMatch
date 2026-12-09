@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Anmelden</title>
+</head>
+<body>
+  <h1>Anmelden</h1>
+
+  @if(error)
+    <p style="color: red;">{{ error }}</p>
+  @end
+
+  <form action="/login" method="post">
+    {{ csrfField() }}
+
+    <p>E-Mail: <input type="email" name="email"></p>
+    <p>Passwort: <input type="password" name="password"></p>
+
+    <input type="submit" value="Anmelden">
+  </form>
+
+  <p>Noch kein Konto?</p>
+  <p><a href="/register/user">Als Interessent registrieren</a></p>
+  <p><a href="/register/shelter">Als Tierheim registrieren</a></p>
+</body>
+</html>

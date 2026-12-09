@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Tierheim registrieren</title>
+</head>
+<body>
+  <h1>Als Tierheim registrieren</h1>
+
+  @if(error)
+    <p style="color: red;">{{ error }}</p>
+  @end
+
+  <form action="/register/shelter" method="post">
+    {{ csrfField() }}
+
+    <p>Name des Tierheims: <input type="text" name="name"></p>
+    <p>E-Mail: <input type="email" name="email"></p>
+    <p>Telefon: <input type="text" name="phone"></p>
+    <p>Adresse: <input type="text" name="address"></p>
+    <p>Kurze Beschreibung:<br>
+      <textarea name="description" rows="4" cols="40"></textarea>
+    </p>
+    <p>Passwort: <input type="password" name="password"></p>
+    <p>Passwort wiederholen: <input type="password" name="passwordRepeat"></p>
+
+    <input type="submit" value="Konto erstellen">
+  </form>
+
+  <p>Du bist Interessent? <a href="/register/user">Hier registrieren</a></p>
+  <p>Schon ein Konto? <a href="/login">Zur Anmeldung</a></p>
+</body>
+</html>
