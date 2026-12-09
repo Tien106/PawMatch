@@ -1,3 +1,4 @@
+
 import app from '@adonisjs/core/services/app'
 import { defineConfig } from '@adonisjs/lucid'
 import env from '#start/env'
@@ -6,7 +7,7 @@ const dbConfig = defineConfig({
   /**
    * Default connection used for all queries.
    */
-  connection: 'sqlite',
+  connection: 'mysql',
 
   /**
    * Pretty-print SQL debug output in development logs.
@@ -15,7 +16,7 @@ const dbConfig = defineConfig({
 
   connections: {
     /**
-     * SQLite connection (default).
+     * SQLite connection.
      */
     sqlite: {
       client: 'better-sqlite3',
@@ -62,28 +63,27 @@ const dbConfig = defineConfig({
     // },
 
     /**
-     * MySQL / MariaDB connection.
-     * Install package to switch: npm install mysql2
+     * MySQL / MariaDB connection (default).
      */
     mysql: {
-       client: 'mysql2',
-       connection: {
-         host: env.get('DB_HOST'),
-         port: env.get('DB_PORT'),
-         user: env.get('DB_USER'),
-         password: env.get('DB_PASSWORD'),
-         database: env.get('DB_DATABASE'),
-       },
-       migrations: {
-         naturalSort: true,
-         paths: ['database/migrations'],
-       },
-       schemaGeneration: {
-         enabled: true,
-         rulesPaths: ['./database/schema_rules.js'],
-       },
-       debug: app.inDev,
-     },
+      client: 'mysql2',
+      connection: {
+        host: env.get('DB_HOST'),
+        port: env.get('DB_PORT'),
+        user: env.get('DB_USER'),
+        password: env.get('DB_PASSWORD'),
+        database: env.get('DB_DATABASE'),
+      },
+      migrations: {
+        naturalSort: true,
+        paths: ['database/migrations'],
+      },
+      schemaGeneration: {
+        enabled: true,
+        rulesPaths: ['./database/schema_rules.js'],
+      },
+      debug: app.inDev,
+    },
 
     /**
      * Microsoft SQL Server connection.
