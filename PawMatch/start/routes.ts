@@ -14,6 +14,9 @@ import app from '@adonisjs/core/services/app'
 import db from '@adonisjs/lucid/services/db'
 import hash from '@adonisjs/core/services/hash'
 
+router.get('/', async () => {
+  return 'PawMatch läuft!'
+})
 
 
 //Registrierungsroute 
