@@ -18,8 +18,8 @@ import hash from '@adonisjs/core/services/hash'
 //Registrierungsroute 
   
 async function emailExists(email: string) {
-  const user = await db.from('User').where('email', email).first()
-  const shelter = await db.from('Shelter').where('email', email).first()
+  const user = await db.from('users').where('email', email).first()
+  const shelter = await db.from('shelters').where('email', email).first()
 
   if (user || shelter) {
     return true
@@ -34,18 +34,19 @@ async function emailExists(email: string) {
 })
 
 router.post('/register/user', async ({ request, view, response }) => {
-  const name = request.input('name')
+  const firstname = request.input('firstname')
+  const lastname = request.input('lastname')
   const email = request.input('email')
   const location = request.input('location')
   const password = request.input('password')
   const passwordRepeat = request.input('passwordRepeat')
 
-  if (name === undefined || email === undefined || location === undefined ||
+  if (firstname === undefined || lastname === undefined || email === undefined || location === undefined ||
       password === undefined || passwordRepeat === undefined) {
     return view.render('pages/register_user', { error: 'Erwartete Felder fehlen.' })
   }
 
-  if (name === null || email === null || location === null ||
+  if (firstname === null || lastname === null || email === null || location === null ||
       password === null || passwordRepeat === null) {
     return view.render('pages/register_user', { error: 'Bitte alle Pflichtfelder ausfüllen.' })
   }
@@ -79,8 +80,9 @@ router.post('/register/user', async ({ request, view, response }) => {
 
   const passwordHash = await hash.make(password)
 
-  await db.table('User').insert({
-    name: name,
+  await db.table('users').insert({
+    firstname: firstname,
+    lastname: lastname,
     email: email,
     location: location,
     password_hash: passwordHash,
@@ -134,7 +136,7 @@ router.post('/register/shelter', async ({ request, view, response }) => {
 
   const passwordHash = await hash.make(password)
 
-  const result = await db.table('Shelter').insert({
+  const result = await db.table('shelters').insert({
     name: name,
     email: email,
     phone_number: phone,
@@ -145,10 +147,10 @@ router.post('/register/shelter', async ({ request, view, response }) => {
 
   const shelterId = result[0]
 
-  await db.table('Verification').insert({
+  await db.table('verifications').insert({
     type: 'shelter',
     status: 'pending',
-    submission_date: new Date().toISOString(),
+    submission_date: new Date(),
     shelter_id: shelterId,
   })
 
@@ -175,7 +177,7 @@ router.post('/login', async ({ request, view, response, session }) => {
     return view.render('pages/login', { error: 'Bitte E-Mail und Passwort eingeben.' })
   }
 
-  const user = await db.from('User').where('email', email).first()
+  const user = await db.from('users').where('email', email).first()
   if (user) {
     const passwordOk = await hash.verify(user.password_hash, password)
     if (passwordOk) {
@@ -186,7 +188,7 @@ router.post('/login', async ({ request, view, response, session }) => {
     }
   }
 
-  const shelter = await db.from('Shelter').where('email', email).first()
+  const shelter = await db.from('shelters').where('email', email).first()
   if (shelter) {
     const passwordOk = await hash.verify(shelter.password_hash, password)
     if (passwordOk) {

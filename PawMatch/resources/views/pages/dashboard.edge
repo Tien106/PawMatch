@@ -5,7 +5,13 @@
   <title>Dashboard</title>
 </head>
 <body>
-  <h1>Willkommen, {{ name }}</h1>
+ <h1>Willkommen, {{ name }}</h1>
+
+  @if(type == 'shelter')
+    <p>Du bist als Tierheim angemeldet.</p>
+  @else
+    <p>Du bist als Interessent angemeldet.</p>
+  @end
 
   <form action="/logout" method="post">
     {{ csrfField() }}
