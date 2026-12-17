@@ -85,7 +85,7 @@ router.post('/register/user', async ({ request, view, response }) => {
     lastname: lastname,
     email: email,
     location: location,
-    password_hash: passwordHash,
+    password: passwordHash,
     profile_picture: picturePath,
   })
 
@@ -142,7 +142,7 @@ router.post('/register/shelter', async ({ request, view, response }) => {
     phone_number: phone,
     address: address,
     description: description,
-    password_hash: passwordHash,
+    password: passwordHash,
   })
 
   const shelterId = result[0]
@@ -179,10 +179,10 @@ router.post('/login', async ({ request, view, response, session }) => {
 
   const user = await db.from('users').where('email', email).first()
   if (user) {
-    const passwordOk = await hash.verify(user.password_hash, password)
+    const passwordOk = await hash.verify(user.password, password)
     if (passwordOk) {
-      session.put('accountId', user.user_id)
-      session.put('accountName', user.name)
+      session.put('accountId', user.id)
+      session.put('accountName', user.firstname + ' ' + user.lastname)
       session.put('accountType', 'user')
       return response.redirect('/dashboard')
     }
@@ -190,9 +190,9 @@ router.post('/login', async ({ request, view, response, session }) => {
 
   const shelter = await db.from('shelters').where('email', email).first()
   if (shelter) {
-    const passwordOk = await hash.verify(shelter.password_hash, password)
+    const passwordOk = await hash.verify(shelter.password, password)
     if (passwordOk) {
-      session.put('accountId', shelter.shelter_id)
+      session.put('accountId', shelter.id)
       session.put('accountName', shelter.name)
       session.put('accountType', 'shelter')
       return response.redirect('/dashboard')
