@@ -1,0 +1,92 @@
+/* Gilt für jede Seite: Schriften, Grundfarben, Grundelemente */
+/* Farben an einer Stelle */
+:root {
+  --gruen: #345741;
+  --hellgruen: #e5f0e7;
+  --hintergrund: #f9f7f2;
+  --weiss: #fefdf9;
+  --rand: #e4e1d9;
+  --text: #2d2c28;
+  --grau: #65635d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  background-color: var(--hintergrund);
+  color: var(--text);
+}
+
+h1, h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+a {
+  color: var(--gruen);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.logo {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 26px;
+}
+
+/* kleine Überschrift in Großbuchstaben */
+.klein {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.button {
+  display: inline-block;
+  background-color: var(--gruen);
+  color: var(--weiss);
+  border: 1px solid var(--gruen);
+  border-radius: 30px;
+  padding: 14px 28px;
+  font-weight: bold;
+}
+
+.button-hell {
+  background-color: var(--weiss);
+  color: var(--text);
+  border-color: var(--rand);
+}
+
+/* weiße Karte mit Rand */
+.karte {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: var(--weiss);
+  border: 1px solid var(--rand);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+/* runder Kreis für Symbole */
+.kreis {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: var(--hellgruen);
+}
+
+/* schiebt ein Element nach rechts */
+.rechts {
+  margin-left: auto;
+}

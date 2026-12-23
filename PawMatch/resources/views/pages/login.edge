@@ -3,25 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <title>Anmelden</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  @vite(['resources/css/style.css', 'resources/css/login.css'])
 </head>
 <body>
-  <h1>Anmelden</h1>
+  <div class="seite">
+    <div class="bild">
+      <p class="klein">Willkommen zurück</p>
+      <h2>Gemeinsam beginnt<br>ein neues Kapitel.</h2>
+    </div>
 
-  @if(error)
-    <p style="color: red;">{{ error }}</p>
-  @end
+    <div class="rechte-seite">
+      <div class="formular">
+        <div class="logo">🐾 PawMatch</div>
 
-  <form action="/login" method="post">
-    {{ csrfField() }}
+        <p class="klein">Dein Konto</p>
+        <h1>Anmelden</h1>
+        
 
-    <p>E-Mail: <input type="email" name="email"></p>
-    <p>Passwort: <input type="password" name="password"></p>
+        @if(error)
+          <p class="fehler">{{ error }}</p>
+        @end
 
-    <input type="submit" value="Anmelden">
-  </form>
+        <form action="/login" method="post">
+          {{ csrfField() }}
 
-  <p>Noch kein Konto?</p>
-  <p><a href="/register/user">Als Interessent registrieren</a></p>
-  <p><a href="/register/shelter">Als Tierheim registrieren</a></p>
+          <label>E-Mail-Adresse
+            <input type="email" name="email" placeholder="lena@beispiel.de">
+          </label>
+
+          <label>Passwort
+            <input type="password" name="password">
+          </label>
+
+          <p class="vergessen"><a href="#">Passwort vergessen?</a></p>
+
+          <button class="button" type="submit">Sicher anmelden</button>
+        </form>
+
+        <br>
+        
+        <p>Noch nicht registriert? Jetzt Konto erstellen als
+          <a href="/register/user">Interessent</a> oder
+          <a href="/register/shelter">Tierheim</a></p>
+
+
+
+      </div>
+    </div>
+  </div>
 </body>
 </html>

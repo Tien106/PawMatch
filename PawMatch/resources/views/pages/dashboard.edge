@@ -3,19 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <title>Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  @vite(['resources/css/style.css', 'resources/css/dashboard.css'])
 </head>
 <body>
- <h1>Willkommen, {{ name }}</h1>
+  <div class="kopf">
+    <div class="logo">🐾 PawMatch</div>
+    <nav>
+      <a href="/dashboard">Dashboard</a>
+      @if(type == 'shelter')
+        <a href="#">Unsere Schützlinge</a>
+        <a href="#">Anfragen &amp; Matches</a>
+        <a href="#">Nachrichten</a>
+        <a href="#">Organisation</a>
+      @end
+    </nav>
+    <form action="/logout" method="post">
+      {{ csrfField() }}
+      <button class="button button-hell" type="submit">Abmelden</button>
+    </form>
+  </div>
 
-  @if(type == 'shelter')
-    <p>Du bist als Tierheim angemeldet.</p>
-  @else
-    <p>Du bist als Interessent angemeldet.</p>
-  @end
+  <div class="inhalt">
+    <div class="willkommen">
+      <div>
+        <p class="klein">Dashboard</p>
+        <h1>Guten Morgen, {{ name }}.</h1>
+        @if(type == 'shelter')
+          <p>Hier findest du die wichtigsten Entwicklungen rund um eure Schützlinge und Vermittlungen.</p>
+        @else
+          <p>Du bist als Interessent angemeldet.</p>
+        @end
+      </div>
+      <div class="knoepfe">
+        @if(type == 'shelter')
+          <a class="button" href="#">+ Tierprofil erstellen</a>
+        @end
+        <a class="button button-hell" href="#">Nachrichten öffnen</a>
+      </div>
+    </div>
 
-  <form action="/logout" method="post">
-    {{ csrfField() }}
-    <input type="submit" value="Abmelden">
-  </form>
+    @if(type == 'shelter')
+      <div class="reihe">
+        <div class="karte"><span class="kreis">🐾</span> → <div class="rechts"><span class="zahl">12</span><br>Aktive Tierprofile</div></div>
+        <div class="karte"><span class="kreis">📄</span> → <div class="rechts"><span class="zahl">8</span><br>Offene Anfragen</div></div>
+        <div class="karte"><span class="kreis">♡</span> → <div class="rechts"><span class="zahl">4</span><br>Bestätigte Matches</div></div>
+      </div>
+
+      <div class="reihe">
+        <div class="box box-gross">
+          <p class="klein">Aktuell</p>
+          <h2>Neueste Anfragen</h2>
+          <div class="zeile"><span class="kreis">LH</span><div><b>Lena Hoffmann</b><br>Anfrage für Nala</div><span class="rechts">vor 18 Minuten →</span></div>
+          <div class="zeile"><span class="kreis">JW</span><div><b>Jonas Weber</b><br>Anfrage für Milo</div><span class="rechts">vor 2 Stunden →</span></div>
+          <div class="zeile"><span class="kreis">MT</span><div><b>Mara &amp; Tom</b><br>Anfrage für Luna</div><span class="rechts">gestern →</span></div>
+        </div>
+
+        <div class="box">
+          <p class="klein">Schnellzugriff</p>
+          <h2>Was möchtest du tun?</h2>
+          <div class="zeile">+ <div><b>Neues Tierprofil</b><br>Schützling anlegen</div></div>
+          <div class="zeile">🛡 <div><b>Verifizierung</b><br>Nachweis verwalten</div></div>
+          <div class="zeile">💬 <div><b>Nachrichten</b><br>In Kontakt bleiben</div></div>
+        </div>
+      </div>
+    @end
+  </div>
 </body>
 </html>

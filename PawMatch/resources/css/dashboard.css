@@ -1,0 +1,82 @@
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 10%;
+  border-bottom: 1px solid var(--rand);
+}
+
+.kopf nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.inhalt {
+  max-width: 1060px;
+  margin: 45px auto;
+  padding: 0 15px;
+}
+
+/* grüner Begrüßungsbereich */
+.willkommen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  background-color: var(--hellgruen);
+  border-radius: 28px;
+  padding: 35px;
+  margin-bottom: 20px;
+}
+
+.willkommen h1 {
+  font-size: 50px;
+}
+
+.knoepfe {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Karten nebeneinander */
+.reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.reihe .karte {
+  width: 250px;
+  flex-grow: 1;
+}
+
+.zahl {
+  font-size: 32px;
+}
+
+.box {
+  width: 300px;
+  flex-grow: 1;
+  background-color: var(--weiss);
+  border: 1px solid var(--rand);
+  border-radius: 22px;
+  padding: 25px;
+}
+
+.box-gross {
+  width: 500px;
+  flex-grow: 2;
+}
+
+.zeile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rand);
+}
