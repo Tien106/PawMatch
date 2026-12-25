@@ -19,6 +19,7 @@ body {
   font-family: 'DM Sans', Arial, sans-serif;
   background-color: var(--hintergrund);
   color: var(--text);
+  overflow-wrap: break-word;
 }
 
 h1, h2 {
@@ -48,6 +49,7 @@ a {
 
 .button {
   display: inline-block;
+  max-width: 100%;
   background-color: var(--gruen);
   color: var(--weiss);
   border: 1px solid var(--gruen);
@@ -78,6 +80,7 @@ a {
 /* runder Kreis für Symbole */
 .kreis {
   display: flex;
+  flex-shrink: 0;
   justify-content: center;
   align-items: center;
   width: 45px;

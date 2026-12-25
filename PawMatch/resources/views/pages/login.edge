@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anmelden</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   @vite(['resources/css/style.css', 'resources/css/login.css'])
@@ -19,7 +20,7 @@
 
         <p class="klein">Dein Konto</p>
         <h1>Anmelden</h1>
-        
+      
 
         @if(error)
           <p class="fehler">{{ error }}</p>
@@ -41,14 +42,10 @@
           <button class="button" type="submit">Sicher anmelden</button>
         </form>
 
-        <br>
-        
-        <p>Noch nicht registriert? Jetzt Konto erstellen als
+        <p>Noch nicht registriert? Konto erstellen als
           <a href="/register/user">Interessent</a> oder
           <a href="/register/shelter">Tierheim</a></p>
-
-
-
+      
       </div>
     </div>
   </div>
