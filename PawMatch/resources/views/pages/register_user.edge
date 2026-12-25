@@ -2,30 +2,80 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Registrieren</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  @vite(['resources/css/style.css', 'resources/css/login.css', 'resources/css/register.css'])
 </head>
 <body>
-  <h1>Als Interessent registrieren</h1>
+  <div class="seite">
+    <div class="bild">
+      <p class="klein">Willkommen zurück</p>
+      <h2>Gemeinsam beginnt<br>ein neues Kapitel.</h2>
+    </div>
 
-  @if(error)
-    <p style="color: red;">{{ error }}</p>
-  @end
+    <div class="rechte-seite">
+      <div class="formular">
+        <div class="logo">🐾 PawMatch</div>
 
-  <form action="/register/user" method="post" enctype="multipart/form-data">
-    {{ csrfField() }}
+        <p class="klein">Neu bei PawMatch</p>
+        <h1>Registrieren</h1>
+        <p>Du hast bereits ein Konto? <a href="/login">Zur Anmeldung</a></p>
 
-    <p>Vorname: <input type="text" name="firstname"></p>
-    <p>Nachname: <input type="text" name="lastname"></p>
-    <p>E-Mail: <input type="email" name="email"></p>
-    <p>Wohnort / PLZ: <input type="text" name="location"></p>
-    <p>Profilbild (optional): <input type="file" name="profilePicture"></p>
-    <p>Passwort: <input type="password" name="password"></p>
-    <p>Passwort wiederholen: <input type="password" name="passwordRepeat"></p>
+        @if(error)
+          <p class="fehler">{{ error }}</p>
+        @end
 
-    <input type="submit" value="Konto erstellen">
-  </form>
+        <p><b>Welche Art von Konto möchtest du erstellen?</b></p>
+        <div class="nebeneinander">
+          <a class="wahl aktiv" href="/register/user">
+            <span class="kreis">👤</span>
+            <p><b>Adoptionsprofil</b></p>
+            Tiere entdecken, Favoriten speichern und Anfragen senden
+          </a>
+          <a class="wahl" href="/register/shelter">
+            <span class="kreis">🏠</span>
+            <p><b>Tierheimkonto</b></p>
+            Tierprofile und eingehende Anfragen verwalten
+          </a>
+        </div>
 
-  <p>Du bist ein Tierheim? <a href="/register/shelter">Hier registrieren</a></p>
-  <p>Schon ein Konto? <a href="/login">Zur Anmeldung</a></p>
+        <form action="/register/user" method="post" enctype="multipart/form-data">
+          {{ csrfField() }}
+
+          <div class="nebeneinander">
+            <label class="feld">Vorname
+              <input type="text" name="firstname" placeholder="Lena">
+            </label>
+            <label class="feld">Nachname
+              <input type="text" name="lastname" placeholder="Hoffmann">
+            </label>
+          </div>
+
+          <label>Wohnort / Postleitzahl
+            <input type="text" name="location" placeholder="22765 Hamburg">
+          </label>
+
+          <label>Profilbild <span class="optional">optional</span>
+            <input type="file" name="profilePicture" accept="image/*">
+          </label>
+
+          <label>E-Mail-Adresse
+            <input type="email" name="email" placeholder="lena@beispiel.de">
+          </label>
+
+          <label>Passwort
+            <input type="password" name="password">
+          </label>
+
+          <label>Passwort bestätigen
+            <input type="password" name="passwordRepeat" placeholder="Passwort wiederholen">
+          </label>
+
+          <button class="button" type="submit">Konto erstellen</button>
+        </form>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

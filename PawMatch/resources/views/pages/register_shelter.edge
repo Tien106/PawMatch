@@ -2,32 +2,93 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Tierheim registrieren</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Als Tierheim registrieren</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  @vite(['resources/css/style.css', 'resources/css/login.css', 'resources/css/register.css'])
 </head>
 <body>
-  <h1>Als Tierheim registrieren</h1>
+  <div class="seite">
+    <div class="bild">
+      <p class="klein">Willkommen zurück</p>
+      <h2>Gemeinsam beginnt<br>ein neues Kapitel.</h2>
+    </div>
 
-  @if(error)
-    <p style="color: red;">{{ error }}</p>
-  @end
+    <div class="rechte-seite">
+      <div class="formular">
+        <div class="logo">🐾 PawMatch</div>
 
-  <form action="/register/shelter" method="post">
-    {{ csrfField() }}
+        <p class="klein">Neu bei PawMatch</p>
+        <h1>Registrieren</h1>
+        <p>Du hast bereits ein Konto? <a href="/login">Zur Anmeldung</a></p>
 
-    <p>Name des Tierheims: <input type="text" name="name"></p>
-    <p>E-Mail: <input type="email" name="email"></p>
-    <p>Telefon: <input type="text" name="phone"></p>
-    <p>Adresse: <input type="text" name="address"></p>
-    <p>Kurze Beschreibung:<br>
-      <textarea name="description" rows="4" cols="40"></textarea>
-    </p>
-    <p>Passwort: <input type="password" name="password"></p>
-    <p>Passwort wiederholen: <input type="password" name="passwordRepeat"></p>
+        @if(error)
+          <p class="fehler">{{ error }}</p>
+        @end
 
-    <input type="submit" value="Konto erstellen">
-  </form>
+        <p><b>Welche Art von Konto möchtest du erstellen?</b></p>
+        <div class="nebeneinander">
+          <a class="wahl" href="/register/user">
+            <span class="kreis">👤</span>
+            <p><b>Adoptionsprofil</b></p>
+            Tiere entdecken, Favoriten speichern und Anfragen senden
+          </a>
+          <a class="wahl aktiv" href="/register/shelter">
+            <span class="kreis">🏠</span>
+            <p><b>Tierheimkonto</b></p>
+            Tierprofile und eingehende Anfragen verwalten
+          </a>
+        </div>
 
-  <p>Du bist Interessent? <a href="/register/user">Hier registrieren</a></p>
-  <p>Schon ein Konto? <a href="/login">Zur Anmeldung</a></p>
+        <form action="/register/shelter" method="post" enctype="multipart/form-data">
+          {{ csrfField() }}
+
+          <label>Name des Tierheims / der Organisation
+            <input type="text" name="name" placeholder="Tierhafen Hamburg e. V.">
+          </label>
+
+          <div class="nebeneinander">
+            <label class="feld">Ansprechpartner/in
+              <input type="text" name="contactPerson" placeholder="Sabine Koch">
+            </label>
+            <label class="feld">Telefonnummer
+              <input type="tel" name="phone" placeholder="+49 40 1234567">
+            </label>
+          </div>
+
+          <div class="nebeneinander">
+            <label class="feld">Adresse
+              <input type="text" name="address" placeholder="Elbweg 24">
+            </label>
+            <label class="feld">Postleitzahl &amp; Ort
+              <input type="text" name="location" placeholder="22765 Hamburg">
+            </label>
+          </div>
+
+          <label>Website <span class="optional">optional</span>
+            <input type="text" name="website" placeholder="www.tierhafen-hamburg.de">
+          </label>
+
+          <label>Kurze Beschreibung
+            <textarea name="description" rows="4" placeholder="Wofür steht eure Organisation?"></textarea>
+          </label>
+
+          <label>E-Mail-Adresse
+            <input type="email" name="email" placeholder="team@tierhafen.de">
+          </label>
+
+          <label>Passwort
+            <input type="password" name="password">
+          </label>
+
+          <label>Passwort bestätigen
+            <input type="password" name="passwordRepeat" placeholder="Passwort wiederholen">
+          </label>
+
+          <button class="button" type="submit">Konto erstellen</button>
+        </form>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

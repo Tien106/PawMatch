@@ -1,0 +1,60 @@
+/* Katze bleibt beim Scrollen stehen (nur großer Bildschirm) */
+@media screen and (min-width: 921px) {
+  .bild {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: flex-start;
+  }
+}
+
+/* die zwei Auswahlkarten und die Felder nebeneinander */
+.nebeneinander {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.wahl,
+.feld {
+  width: 180px;
+  flex-grow: 1;
+}
+
+.wahl {
+  padding: 18px;
+  border: 1px solid var(--rand);
+  border-radius: 18px;
+  background-color: var(--hintergrund);
+  color: var(--text);
+  font-weight: normal;
+}
+
+/* ausgewählte Karte */
+.wahl.aktiv {
+  border-color: var(--gruen);
+  background-color: var(--hellgruen);
+}
+
+.optional {
+  display: block;
+  font-weight: normal;
+  font-size: 12px;
+  color: var(--grau);
+}
+
+.formular input[type="file"] {
+  border: 2px dashed var(--gruen);
+  background-color: var(--hellgruen);
+}
+
+.formular textarea {
+  width: 100%;
+  padding: 15px;
+  margin-top: 8px;
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background-color: var(--hintergrund);
+  font-family: inherit;
+  resize: vertical;
+}
