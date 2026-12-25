@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mein PawMatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  @vite(['resources/css/style.css', 'resources/css/dashboard.css'])
+</head>
+<body>
+  <div class="kopf">
+    <div class="logo">🐾 PawMatch</div>
+    <nav>
+      <a class="aktiv" href="/dashboard">Dashboard</a>
+      <a href="#">Entdecken</a>
+      <a href="#">Favoriten <span class="anzahl">1</span></a>
+      <a href="#">Erfahrungen</a>
+      <a href="#">Anfragen &amp; Matches</a>
+      <a href="#">Nachrichten</a>
+       <div class="konto">
+      <span class="button button-hell"> {{ name }}</span>
+      
+    </div>
+    </nav>
+
+  </div>
+
+  <div class="inhalt">
+    <div class="willkommen">
+      <div>
+        <p class="klein">Mein PawMatch</p>
+        <h1>Willkommen, {{ name.split(' ')[0] }}!</h1>
+        <p>Hier findest du deine Favoriten, Anfragen und Matches – alles an einem Ort.</p>
+      </div>
+      <div class="knoepfe">
+        <a class="button" href="#">🐾 Tiere entdecken</a>
+        <a class="button button-hell" href="#">💬 Nachrichten öffnen</a>
+      </div>
+    </div>
+
+    <div class="reihe">
+      <div class="karte"><span class="kreis">♡</span> → <div class="rechts"><span class="zahl">0</span><br>Favoriten</div></div>
+      <div class="karte"><span class="kreis">📄</span> → <div class="rechts"><span class="zahl">0</span><br>Offene Anfragen</div></div>
+      <div class="karte"><span class="kreis">♡</span> → <div class="rechts"><span class="zahl">0</span><br>Bestätigte Matches</div></div>
+    </div>
+
+    <div class="reihe">
+      <div class="box box-gross">
+        <p class="klein">Aktuell</p>
+        <h2>Neueste Aktivitäten</h2>
+        <p><a href="#">Alle Anfragen →</a></p>
+        <div class="zeile"><span class="kreis">NA</span><div><b>Nala</b><br>Match bestätigt</div><span class="rechts">23. Dez. →</span></div>
+        <div class="zeile"><span class="kreis">LU</span><div><b>Luna</b><br>Als Favorit gespeichert</div><span class="rechts">23. Dez. →</span></div>
+        <div class="zeile"><span class="kreis">MI</span><div><b>Milo</b><br>Anfrage: In Prüfung</div><span class="rechts">22. Dez. →</span></div>
+      </div>
+
+      <div class="box">
+        <p class="klein">Schnellzugriff</p>
+        <h2>Was möchtest du tun?</h2>
+        <div class="zeile">♡ <div><b>Favoriten</b><br>Gespeicherte Tiere ansehen</div><span class="rechts">→</span></div>
+        <div class="zeile">✨ <div><b>Erfahrungen</b><br>Geschichten teilen und lesen</div><span class="rechts">→</span></div>
+        <div class="zeile">💬 <div><b>Nachrichten</b><br>Mit dem Tierheim schreiben</div><span class="rechts">→</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

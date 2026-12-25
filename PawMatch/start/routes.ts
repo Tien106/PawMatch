@@ -214,12 +214,14 @@ router.get('/dashboard', async ({ session, response, view }) => {
     return response.redirect('/login')
   }
 
-  return view.render('pages/dashboard', {
-    name: session.get('accountName'),
-    type: session.get('accountType'),
-  })
-})
+  const name = session.get('accountName')
 
+  if (session.get('accountType') === 'shelter') {
+    return view.render('pages/dashboard_shelter', { name: name })
+  }
+
+  return view.render('pages/dashboard_user', { name: name })
+})
 // Ende Login, Logout, Dashboard
 
 

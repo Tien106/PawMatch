@@ -123,3 +123,32 @@
     width: 100%;
   }
 }
+
+/* aktiver Menüpunkt */
+.kopf nav .aktiv {
+  background-color: var(--hellgruen);
+  border-radius: 20px;
+  padding: 6px 14px;
+}
+
+/* kleine Zahl neben "Favoriten" */
+.anzahl {
+  background-color: var(--gruen);
+  color: white;
+  border-radius: 50%;
+  padding: 2px 7px;
+  font-size: 12px;
+}
+
+/* Name und Abmelden nebeneinander */
+.konto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.inhalt .klein {
+  color: var(--gruen);
+}
