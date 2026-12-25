@@ -5,7 +5,7 @@
   background-color: var(--weiss);
 }
 
-/* linke Hälfte mit Katze */
+/* linke Hälfte mit Bild */
 .bild {
   width: 500px;
   flex-grow: 1;
@@ -15,7 +15,7 @@
   padding: 50px;
   color: white;
   background-color: #2c3a30;
-  background-image: url('../images/katze.jpg');
+  background-image: url('../images/katze.jpg'); /*Bild wird noch geändert*/
   background-size: cover;
   background-position: center;
 }

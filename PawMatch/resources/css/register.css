@@ -1,4 +1,4 @@
-/* Katze bleibt beim Scrollen stehen (nur großer Bildschirm) */
+/* Bild bleibt beim Scrollen stehen (nur großer Bildschirm) */
 @media screen and (min-width: 921px) {
   .bild {
     position: sticky;
